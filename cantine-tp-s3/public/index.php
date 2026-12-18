@@ -56,38 +56,46 @@ Flight::route('POST /reserver', function () {
 
     $stmt = $pdo->prepare('SELECT code FROM menus WHERE code = :code');
     $stmt->execute([':code' => $menu]);
-    $menu = $stmt->fetchColumn();
-    if ($menu === false) {
+    $prix = $stmt->fetchColumn();
+    if ($prix === false) {
         renderAccueil('Le menu sélectionné est invalide.', 'erreur', $val, $pdo);
         return;
     }
 
 
-    $d = DateTime::createFromFormat('!Y-m-d', $date_debut);
-    $d1 = DateTime::createFromFormat('!Y-m-d', $date_fin);
+    $dDebut= DateTime::createFromFormat('!Y-m-d', $date_debut);
+    $dFin= DateTime::createFromFormat('!Y-m-d', $date_fin);
+    $dJour = DateTime::createFromFormat('!Y-m-d', $date_jour);
 
-    $date_debutValide = $d !== false && $d->format('Y-m-d') === $date_debut;
-    $date_finValide = $d1 !== false && $d1->format('Y-m-d') === $date_fin;
+    $date_debutValide = $dDebut!== false && $dDebut->format('Y-m-d') === $date_debut;
+    $date_finValide = $dFin!== false && $dFin->format('Y-m-d') === $date_fin;
 
     if (!$date_debutValide || !$date_finValide) {
         renderAccueil('Les dates de début et de fin doivent être au format YYYY-MM-DD.', 'erreur', $val, $pdo);
         return;
     }
 
-    if ($d > $d1) {
+    if ($dDebut> $dFin) {
         renderAccueil('La date de début doit être antérieure ou égale à la date de fin.', 'erreur', $val, $pdo);
         return;
     }
-    if($d==$d1){
+    if($dDebut == $dFin){
         renderAccueil('Une resevation de meme jours.', 'erreur', $val, $pdo);
         return;
     }
     
-    $d->modify('+5 day');   
-    if ($d > $d1) {
+    $dDebut->modify('+5 day');   
+    if ($dDebut> $dFin) {
         renderAccueil('La réservation doit durer au moins 5 jours.', 'erreur', $val, $pdo);
         return;
     }
+    $dDebut->modify('-5 day');
+    $dJour->modify('+2 day');
+    if ($dJour>$dDebut) {
+        renderAccueil('La réservation doit commencer dans au moins 2 jours après la date du jours pour qu\'on puisse se préparer.', 'erreur', $val, $pdo);
+        return;
+    }
+
 
 
     $stmt = $pdo->prepare('INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, remboursement, date_annulation) VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation, :remboursement, :date_annulation)');
@@ -104,7 +112,7 @@ Flight::route('POST /reserver', function () {
         ':date_annulation' => null,
     ]);
 
-    renderAccueil('Réservation effectuée avec succès !', 'succes', [], $pdo);
+    renderAccueil('Réservation effectuée avec succès ! Prix : 0', 'succes', [], $pdo);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
