@@ -54,7 +54,7 @@ Flight::route('POST /reserver', function () {
     }
 
 
-    $stmt = $pdo->prepare('SELECT libelle FROM menus WHERE code = :code');
+    $stmt = $pdo->prepare('SELECT code FROM menus WHERE code = :code');
     $stmt->execute([':code' => $menu]);
     $menu = $stmt->fetchColumn();
     if ($menu === false) {
@@ -73,7 +73,7 @@ Flight::route('POST /reserver', function () {
         renderAccueil('Les dates de début et de fin doivent être au format YYYY-MM-DD.', 'erreur', $val, $pdo);
         return;
     }
-    
+
 
 
 
