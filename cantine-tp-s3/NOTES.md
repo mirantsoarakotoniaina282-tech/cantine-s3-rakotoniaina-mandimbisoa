@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RAKOTONIAINA Mirantsoa Nanah | ETU4949 | mirantsoarakotoniaina282-tech |
+| Étudiant B | MANDIMBISOA Judry | ETU5027 | judryp25s-beep |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/mirantsoarakotoniaina282-tech/cantine-s3-rakotoniaina-mandimbisoa
 
 ---
 
@@ -88,7 +88,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. On met en champ libre (text) car on veut tester des valeurs que les vérifications coté client (navigateur) empêcheraient mais qui sont facile à contourner.
 2. 
 3. 
 
