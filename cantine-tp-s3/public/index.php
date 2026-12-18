@@ -74,7 +74,20 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-
+    if ($d > $d1) {
+        renderAccueil('La date de début doit être antérieure ou égale à la date de fin.', 'erreur', $val, $pdo);
+        return;
+    }
+    if($d==$d1){
+        renderAccueil('Une resevation de meme jours.', 'erreur', $val, $pdo);
+        return;
+    }
+    
+    $d->modify('+5 day');   
+    if ($d > $d1) {
+        renderAccueil('La réservation doit durer au moins 5 jours.', 'erreur', $val, $pdo);
+        return;
+    }
 
 
     $stmt = $pdo->prepare('INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, remboursement, date_annulation) VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation, :remboursement, :date_annulation)');
